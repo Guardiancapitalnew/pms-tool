@@ -224,6 +224,9 @@ def validate_orders(
                 statuses.append((orig_idx, "GREEN"))
                 reasons.append((orig_idx, ""))
                 contexts.append((orig_idx, f"Available: ₹{available:,.2f}"))
+                # Deduct this order's cost so the next BUY for the same OFIN
+                # sees the reduced available balance
+                committed_cash[ofin] = committed_cash.get(ofin, 0.0) + (qty * ref_price)
 
     # Write results back to df in original row order
     status_map = dict(statuses)
